@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodpanda – Working Linked Mobile App (10 Screens)</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#ffe6ef;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+.phone{width:360px;height:640px;background:#fff;border-radius:40px;border:2px solid #f8bbd0;box-shadow:0 8px 20px rgba(233,30,99,.35);overflow:hidden;display:none;flex-direction:column}
+.phone.active{display:flex}
+.status{height:24px;background:#fce4ec;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:12px;color:#880e4f}
+.header{height:50px;background:#e91e63;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:bold}
+form{flex:1;padding:20px;display:flex;flex-direction:column;gap:15px}
+.field{display:flex;align-items:center;gap:10px;border:1px solid #f48fb1;border-radius:12px;padding:10px;background:#fff0f6}
+.field input,.field textarea,select{border:none;outline:none;flex:1;background:transparent}
+button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer}
+.msg{padding:8px;border-radius:10px;background:#fce4ec;color:#ad1457;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- 1 LOGIN -->
+<div class="phone active" id="s1">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Login</div>
+  <form onsubmit="login(event)">
+    <div class="field"><input id="lu" placeholder="Username"></div>
+    <div class="field"><input id="lp" type="password" placeholder="Password"></div>
+    <button>Login</button>
+    <div class="msg" id="m1"></div>
+  </form>
+</div>
+
+<!-- 2 REGISTER -->
+<div class="phone" id="s2">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Register</div>
+  <form onsubmit="next(event,3)">
+    <div class="field"><input placeholder="Name"></div>
+    <div class="field"><input placeholder="Email"></div>
+    <button>Register</button>
+    <div class="msg">Registration successful</div>
+  </form>
+</div>
+
+<!-- 3 DASHBOARD -->
+<div class="phone" id="s3">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Dashboard</div>
+  <form onsubmit="next(event,4)">
+    <p><strong>Welcome, User</strong></p>
+    <p>📍 Location: Sydney</p>
+    <ul><li>Burgers</li><li>Pizza</li><li>Asian</li></ul>
+    <button>Search Food</button>
+  </form>
+</div>
+
+<!-- 4 SEARCH -->
+<div class="phone" id="s4">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Search</div>
+  <form onsubmit="next(event,5)">
+    <div class="field"><input placeholder="Search food"></div>
+    <button>View Restaurants</button>
+  </form>
+</div>
+
+<!-- 5 RESTAURANT -->
+<div class="phone" id="s5">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Restaurant</div>
+  <form onsubmit="next(event,6)">
+    <p>Pizza Hut</p>
+    <p>KFC</p>
+    <button>Add to Cart</button>
+  </form>
+</div>
+
+<!-- 6 CART -->
+<div class="phone" id="s6">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Cart</div>
+  <form onsubmit="next(event,7)">
+    <p>1 x Pizza</p>
+    <button>Checkout</button>
+  </form>
+</div>
+
+<!-- 7 PAYMENT -->
+<div class="phone" id="s7">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Payment</div>
+  <form onsubmit="next(event,8)">
+    <select><option>Card</option><option>Cash</option></select>
+    <button>Pay</button>
+  </form>
+</div>
+
+<!-- 8 ADDRESS -->
+<div class="phone" id="s8">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Address</div>
+  <form onsubmit="next(event,9)">
+    <div class="field"><input placeholder="Delivery address"></div>
+    <button>Save</button>
+  </form>
+</div>
+
+<!-- 9 FEEDBACK -->
+<div class="phone" id="s9">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Feedback</div>
+  <form onsubmit="next(event,10)">
+    <textarea placeholder="Feedback"></textarea>
+    <button>Submit</button>
+  </form>
+</div>
+
+<!-- 10 SUPPORT -->
+<div class="phone" id="s10">
+  <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+  <div class="header">Support</div>
+  <form onsubmit="event.preventDefault();document.getElementById('done').textContent='Request sent';">
+    <textarea placeholder="Issue"></textarea>
+    <button>Send</button>
+    <div class="msg" id="done"></div>
+  </form>
+</div>
+
+<script>
+function show(n){document.querySelectorAll('.phone').forEach(p=>p.classList.remove('active'));document.getElementById('s'+n).classList.add('active');}
+function login(e){e.preventDefault();if(lu.value==='test'&&lp.value==='test'){m1.textContent='Login successful';show(2)}else{m1.textContent='Invalid credentials'}}
+function next(e,n){e.preventDefault();show(n)}
+</script>
+</body>
+</html>
