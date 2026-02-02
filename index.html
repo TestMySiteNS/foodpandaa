@@ -15,7 +15,9 @@ form{flex:1;padding:20px;display:flex;flex-direction:column;gap:15px}
 .field{display:flex;align-items:center;gap:10px;border:1px solid #f48fb1;border-radius:12px;padding:10px;background:#fff0f6}
 .field input,.field textarea,select{border:none;outline:none;flex:1;background:transparent}
 button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px;font-weight:bold;cursor:pointer}
+.home-btn, .back-btn{background:#f48fb1;color:#880e4f;border:none;padding:8px;border-radius:15px;font-weight:bold;cursor:pointer;margin-top:5px}
 .msg{padding:8px;border-radius:10px;background:#fce4ec;color:#ad1457;font-size:13px}
+.buttons{display:flex;justify-content:space-between;gap:10px}
 </style>
 </head>
 <body>
@@ -41,6 +43,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
     <div class="field"><input placeholder="Email"></div>
     <button>Register</button>
     <div class="msg">Registration successful</div>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -63,6 +69,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
   <form onsubmit="next(event,5)">
     <div class="field"><input placeholder="Search food"></div>
     <button>View Restaurants</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -74,6 +84,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
     <p>Pizza Hut</p>
     <p>KFC</p>
     <button>Add to Cart</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -84,6 +98,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
   <form onsubmit="next(event,7)">
     <p>1 x Pizza</p>
     <button>Checkout</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -94,6 +112,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
   <form onsubmit="next(event,8)">
     <select><option>Card</option><option>Cash</option></select>
     <button>Pay</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -104,6 +126,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
   <form onsubmit="next(event,9)">
     <div class="field"><input placeholder="Delivery address"></div>
     <button>Save</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -114,6 +140,10 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
   <form onsubmit="next(event,10)">
     <textarea placeholder="Feedback"></textarea>
     <button>Submit</button>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
@@ -125,13 +155,40 @@ button{background:#e91e63;color:#fff;border:none;padding:12px;border-radius:20px
     <textarea placeholder="Issue"></textarea>
     <button>Send</button>
     <div class="msg" id="done"></div>
+    <div class="buttons">
+      <button type="button" class="back-btn" onclick="goBack()">Back</button>
+      <button type="button" class="home-btn" onclick="show(3)">Home</button>
+    </div>
   </form>
 </div>
 
 <script>
-function show(n){document.querySelectorAll('.phone').forEach(p=>p.classList.remove('active'));document.getElementById('s'+n).classList.add('active');}
-function login(e){e.preventDefault();if(lu.value==='test'&&lp.value==='test'){m1.textContent='Login successful';show(2)}else{m1.textContent='Invalid credentials'}}
-function next(e,n){e.preventDefault();show(n)}
+let prevScreen = 1; // store previous screen
+
+function show(n){
+    prevScreen = document.querySelector('.phone.active').id.replace('s',''); // save current as previous
+    document.querySelectorAll('.phone').forEach(p=>p.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+}
+
+function goBack(){
+    show(prevScreen);
+}
+
+function login(e){
+    e.preventDefault();
+    if(lu.value==='test' && lp.value==='test'){
+        m1.textContent='Login successful';
+        show(3);
+    }else{
+        m1.textContent='Invalid credentials';
+    }
+}
+
+function next(e,n){
+    e.preventDefault();
+    show(n);
+}
 </script>
 </body>
 </html>
